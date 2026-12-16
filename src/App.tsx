@@ -206,11 +206,11 @@ export default function App() {
                   </div>
                   <div className="py-2.5 flex items-center justify-between">
                     <span className="text-slate-400">Target / Min SDK</span>
-                    <span className="font-mono-tabular text-slate-200">API 35 / API 24</span>
+                    <span className="font-mono-tabular text-slate-200">API 36 / API 24</span>
                   </div>
                   <div className="py-2.5 flex items-center justify-between">
-                    <span className="text-slate-400">Distribution</span>
-                    <span className="text-slate-200 font-medium">Signed Release AAB</span>
+                    <span className="text-slate-400">Version Code</span>
+                    <span className="font-mono-tabular text-slate-200">2 (1.1.0) · AAB</span>
                   </div>
                 </div>
               </div>

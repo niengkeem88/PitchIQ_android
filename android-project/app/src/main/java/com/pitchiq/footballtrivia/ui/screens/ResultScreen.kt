@@ -3,14 +3,18 @@ package com.pitchiq.footballtrivia.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Star
@@ -59,15 +63,24 @@ fun ResultScreen(
     val passed = uiState.correctCount >= TriviaRepository.PASS_THRESHOLD
     val nextLevel = DifficultyLevel.entries.firstOrNull { it.tier == uiState.currentLevel.tier + 1 }
 
-    Scaffold(containerColor = PitchBackground) { innerPadding ->
-        Column(
+    Scaffold(
+        containerColor = PitchBackground,
+        contentWindowInsets = WindowInsets.safeDrawing
+    ) { innerPadding ->
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(innerPadding),
+            contentAlignment = Alignment.Center
         ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 560.dp)
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
             Text(
                 text = "Division ${uiState.currentLevel.tier} Complete",
                 style = MaterialTheme.typography.labelLarge,
@@ -160,6 +173,7 @@ fun ResultScreen(
                     Text("Divisions", color = PitchTextPrimary)
                 }
             }
+        }
         }
     }
 }

@@ -31,7 +31,7 @@ export function KotlinExplorer() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-xs text-emerald-400 font-medium">
-            Kotlin 2.1.0 · Jetpack Compose Material 3 · API 35
+            Kotlin 2.1.0 · Jetpack Compose Material 3 · API 36 · versionCode 2
           </p>
           <h2 className="font-display text-3xl font-bold text-white tracking-tight mt-1">
             Android Studio Project Source

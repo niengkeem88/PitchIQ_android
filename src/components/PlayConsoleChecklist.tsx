@@ -11,46 +11,46 @@ interface ComplianceItem {
 
 const PLAY_REQUIREMENTS: ComplianceItem[] = [
   {
-    title: 'Android 15 Target API Level',
-    spec: 'compileSdk 35 · targetSdk 35 · minSdk 24',
-    fileRef: 'app/build.gradle.kts',
+    title: 'Android 16 Target API Level & Version Code 2+',
+    spec: 'compileSdk 36 · targetSdk 36 · minSdk 24 · versionCode 2',
+    fileRef: 'app/build.gradle.kts · libs.versions.toml',
     detail:
-      'Meets Google Play Console API 35 enforcement for new apps and updates while supporting 97%+ of active Android devices.',
+      'Meets Google Play Console API 36 enforcement for 2026 submissions and updates using AGP 8.9.1 and versionCode 2 (1.1.0).',
   },
   {
     title: 'Android App Bundle (.aab) & R8 Shrinking',
     spec: 'isMinifyEnabled = true · isShrinkResources = true',
     fileRef: 'app/build.gradle.kts · proguard-rules.pro',
     detail:
-      'Configured with language, density, and ABI splits plus R8 code shrinking and resource optimization for compact Play delivery.',
+      'Configured with language, density, and ABI splits plus R8 code shrinking, resource optimization, and external keystore signing.',
   },
   {
     title: '16 KB Page Size Readiness',
     spec: 'Pure Kotlin + Jetpack Compose · Zero Native JNI Binaries',
     fileRef: 'gradle/libs.versions.toml',
     detail:
-      'Uses pure Kotlin and AndroidX libraries without unaligned third-party .so shared libraries, satisfying Android 15 16 KB page-size mandates.',
+      'Uses pure Kotlin and AndroidX libraries without unaligned third-party .so shared libraries, satisfying Play Store 16 KB page-size mandates on 64-bit devices.',
   },
   {
-    title: 'Edge-to-Edge & Predictive Back',
-    spec: 'enableEdgeToEdge() · enableOnBackInvokedCallback="true"',
-    fileRef: 'MainActivity.kt · AndroidManifest.xml',
+    title: 'Mandatory Edge-to-Edge & Adaptive Layouts',
+    spec: 'enableEdgeToEdge() · WindowInsets.safeDrawing · resizeableActivity',
+    fileRef: 'MainActivity.kt · HomeScreen.kt · AndroidManifest.xml',
     detail:
-      'Draws cleanly behind system bars with WindowInsets padding and supports Android 13+ predictive back animations via Compose BackHandler.',
+      'API 36 removes edge-to-edge opt-out and enforces large-screen resizability; layouts use safeDrawing insets, predictive back, and centered 720dp adaptive containers.',
   },
   {
     title: 'Privacy, Data Safety & Backup Rules',
     spec: 'Zero Permissions · Zero AD_ID · Scoped DataStore Backup',
     fileRef: 'AndroidManifest.xml · data_extraction_rules.xml',
     detail:
-      'All trivia data runs offline with zero sensitive permissions or tracking SDKs, qualifying for a clean "No data collected" Data Safety form.',
+      'Runs fully offline with zero sensitive permissions or ad SDKs, qualifying for "No data collected" in Data Safety and "No ads" in App Content.',
   },
   {
-    title: 'Adaptive & Monochrome App Icons',
-    spec: 'mipmap-anydpi-v26 · Foreground + Monochrome Vector',
+    title: 'Adaptive Icons & Store Declarations',
+    spec: 'mipmap-anydpi-v26 · IARC Rating · Store Listing Assets',
     fileRef: 'ic_launcher.xml · ic_launcher_foreground.xml',
     detail:
-      'Provides full adaptive icon layers and Android 13+ Material You themed monochrome support alongside a Play Store 512×512 crest.',
+      'Includes adaptive + monochrome icons for Android 8–16 alongside Play Console requirements: 512×512 icon, 1024×500 feature graphic, tablet screenshots, and IARC rating.',
   },
 ];
 
@@ -62,13 +62,13 @@ export function PlayConsoleChecklist() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-xs text-emerald-400 font-medium">
-            Google Play Console · Release Readiness
+            Google Play Console · API 36 Release Readiness
           </p>
           <h2 className="font-display text-3xl font-bold text-white tracking-tight mt-1">
             Publishing Compliance & Store Checklist
           </h2>
           <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Every technical requirement verified directly in the exported Kotlin project configuration.
+            Verified against Google Play Console 2026 requirements inside the exported Kotlin project configuration.
           </p>
         </div>
 
@@ -126,24 +126,24 @@ export function PlayConsoleChecklist() {
             <p className="text-xs text-slate-400">Launcher Crest</p>
             <h3 className="text-base font-semibold text-white">Adaptive & Store Icon</h3>
             <p className="text-xs text-slate-400 mt-1">
-              Vector adaptive XML included for Android 8–15 plus high-res crest artwork.
+              Vector adaptive XML included for Android 8–16 plus high-res crest artwork.
             </p>
           </div>
         </div>
 
         <div className="lg:col-span-8 p-5 rounded-2xl border border-slate-800 bg-[#111B24] space-y-3">
           <h3 className="text-base font-semibold text-white">
-            Steps to Upload Your Signed AAB to Google Play Console
+            Steps to Publish on Google Play Console
           </h3>
           <ol className="space-y-2 text-sm text-slate-300 list-decimal list-inside">
             <li>
-              Unzip <span className="font-mono-tabular text-slate-100">pitchiq-football-trivia-kotlin.zip</span> and open it in Android Studio.
+              Unzip <span className="font-mono-tabular text-slate-100">pitchiq-football-trivia-kotlin.zip</span>, configure <span className="font-mono-tabular text-slate-100">keystore.properties</span>, and run <span className="font-mono-tabular text-slate-100">./gradlew bundleRelease</span> for <span className="font-mono-tabular text-slate-100">app-release.aab</span> (API 36, versionCode 2).
             </li>
             <li>
-              Generate an upload keystore via <span className="font-mono-tabular text-slate-100">Build → Generate Signed App Bundle</span> and configure <span className="font-mono-tabular text-slate-100">keystore.properties</span>.
+              Complete App Content in Play Console: Data Safety (no data collected), Ads declaration (no ads), IARC Content Rating, Target Audience, App Access, and Privacy Policy URL.
             </li>
             <li>
-              Run <span className="font-mono-tabular text-slate-100">./gradlew bundleRelease</span> to produce <span className="font-mono-tabular text-slate-100">app-release.aab</span> and upload it under Internal or Closed Testing.
+              Upload Store Listing assets (512×512 icon, 1024×500 feature graphic, phone & tablet screenshots) and ship to Closed Testing (12 testers for 14 days on new personal accounts) before Production.
             </li>
           </ol>
         </div>

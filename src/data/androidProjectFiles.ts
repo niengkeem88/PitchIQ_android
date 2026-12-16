@@ -1,6 +1,10 @@
 import JSZip from 'jszip';
 
+import { GRADLE_WRAPPER_JAR_BASE64 } from './gradleWrapperJarBase64';
 import readmeMd from '../../android-project/README.md?raw';
+import gradlewSh from '../../android-project/gradlew?raw';
+import gradlewBat from '../../android-project/gradlew.bat?raw';
+import gradleWrapperProps from '../../android-project/gradle/wrapper/gradle-wrapper.properties?raw';
 import settingsGradle from '../../android-project/settings.gradle.kts?raw';
 import rootBuildGradle from '../../android-project/build.gradle.kts?raw';
 import gradleProperties from '../../android-project/gradle.properties?raw';
@@ -127,6 +131,24 @@ export const ANDROID_PROJECT_FILES: AndroidSourceFile[] = [
     content: gradleProperties,
   },
   {
+    path: 'gradle/wrapper/gradle-wrapper.properties',
+    label: 'gradle-wrapper.properties',
+    group: 'Gradle & Signing',
+    content: gradleWrapperProps,
+  },
+  {
+    path: 'gradlew',
+    label: 'gradlew',
+    group: 'Gradle & Signing',
+    content: gradlewSh,
+  },
+  {
+    path: 'gradlew.bat',
+    label: 'gradlew.bat',
+    group: 'Gradle & Signing',
+    content: gradlewBat,
+  },
+  {
     path: 'app/proguard-rules.pro',
     label: 'proguard-rules.pro',
     group: 'Gradle & Signing',
@@ -206,10 +228,18 @@ export async function downloadAndroidProjectZip(): Promise<void> {
   if (!rootFolder) return;
 
   for (const file of ANDROID_PROJECT_FILES) {
-    rootFolder.file(file.path, file.content);
+    if (file.path === 'gradlew') {
+      rootFolder.file(file.path, file.content, { unixPermissions: '755' });
+    } else {
+      rootFolder.file(file.path, file.content);
+    }
   }
 
-  const blob = await zip.generateAsync({ type: 'blob' });
+  rootFolder.file('gradle/wrapper/gradle-wrapper.jar', GRADLE_WRAPPER_JAR_BASE64, {
+    base64: true,
+  });
+
+  const blob = await zip.generateAsync({ type: 'blob', platform: 'UNIX' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
